@@ -152,6 +152,7 @@ Once running, the available endpoints are:
 |--------|------|----------|
 | `GET` | `http://127.0.0.1:3000/hello` | HelloWorldFunction |
 | `GET` | `http://127.0.0.1:3000/v1/user-action-stats/{userId}` | GetUserActionStatsFunction |
+| `GET` | `http://127.0.0.1:3000/v1/user-points-history/{userId}` | GetUserPointsHistoryFunction |
 
 **Example requests:**
 
@@ -161,6 +162,12 @@ curl http://127.0.0.1:3000/hello
 
 # Get action stats for a user
 curl http://127.0.0.1:3000/v1/user-action-stats/user9
+
+# Get points history, newest first (limit 1-100, default 20)
+curl "http://127.0.0.1:3000/v1/user-points-history/user9?limit=10"
+
+# Next page: pass the nextToken from the previous response
+curl "http://127.0.0.1:3000/v1/user-points-history/user9?limit=10&nextToken=<nextToken>"
 ```
 
 > **Note:** Make sure `docker compose up` is running first so the local DynamoDB tables are available.

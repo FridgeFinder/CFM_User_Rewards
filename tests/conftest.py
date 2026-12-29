@@ -11,6 +11,7 @@ for _folder in (
     "functions/fridge_report_consumer",
     "functions/get_user_action_stats",
     "functions/user_deletion_handler",
+    "functions/user_points_history",
 ):
     _path = os.path.join(_ROOT, _folder)
     if _path not in sys.path:

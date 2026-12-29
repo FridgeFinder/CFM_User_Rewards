@@ -13,7 +13,7 @@ def test_return_fridge_report_notes():
             "newReport": {
                 "fridgeId": "fridge-123",
                 "epochTimestamp": 1728000000,
-                "note": "Fridge is stocked",
+                "notes": "Fridge is stocked",
             },
         },
         {
@@ -23,7 +23,7 @@ def test_return_fridge_report_notes():
             "newReport": {
                 "fridgeId": "fridge-456",
                 "epochTimestamp": 1728003600,
-                "note": "Added fresh vegetables",
+                "notes": "Added fresh vegetables",
             },
         },
         {
@@ -33,27 +33,31 @@ def test_return_fridge_report_notes():
             "newReport": {
                 "fridgeId": "fridge-789",
                 "epochTimestamp": 1728007200,
-                "note": "Fridge needs cleaning",
+                "notes": "Fridge needs cleaning",
             },
         },
     ]
 
     serializer = TypeSerializer()
     client = Mock()
-    client.scan.return_value = {
+    client.query.return_value = {
         "Items": [
             {key: serializer.serialize(value) for key, value in item.items()}
             for item in items
         ]
     }
 
-    result = return_fridge_report_notes(client, "test-history")
+    result = return_fridge_report_notes(client, "test-history", "user9")
 
     print("result:", result)
 
     assert len(result["items"]) == 3
     assert result["lastEvaluatedKey"] is None
-    client.scan.assert_called_once_with(
+    client.query.assert_called_once_with(
         TableName="test-history",
+        IndexName="GSI1-userId-occurredAt",
+        KeyConditionExpression="userId = :uid",
+        ExpressionAttributeValues={":uid": {"S": "user9"}},
+        ScanIndexForward=False,
         Limit=20,
     )

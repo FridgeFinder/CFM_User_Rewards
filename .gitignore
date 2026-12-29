@@ -42,6 +42,8 @@ volume/
 .env
 *.local.json
 !env.local.json.example
+scripts/firebase_admin/
+*firebase-adminsdk*.json
 
 # ──────────────────────────────────────────────────────────────────────────────
 # macOS
