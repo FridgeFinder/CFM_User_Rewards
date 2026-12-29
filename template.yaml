@@ -25,7 +25,7 @@ Parameters:
   Environment:
     Type: String
     Default: dev
-    AllowedValues: [dev, staging, prod]
+    AllowedValues: [dev, staging, prod, local]
   DeploymentTarget:
     Type: String
     Description: Choose between local or AWS deployment
@@ -122,6 +122,27 @@ Resources:
           Properties:
             ApiId: !Ref UserHttpApi
             Path: /v1/user-action-stats/{userId}
+            Method: get
+
+  # ──────────────────────────────────────────────────────────────
+  # Lambda — Get User Points History
+  # ──────────────────────────────────────────────────────────────
+  GetUserPointsHistoryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "get-user-points-history-${Environment}"
+      CodeUri: functions/user_points_history/
+      Handler: app.handler
+      Description: Returns a paginated points history for a given userId.
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UserPointsHistoryTable
+      Events:
+        GetUserPointsHistory:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref UserHttpApi
+            Path: /v1/user-points-history/{userId}
             Method: get
 
   # ──────────────────────────────────────────────────────────────
@@ -284,3 +305,7 @@ Outputs:
   GetUserActionStatsEndpoint:
     Description: GET user action stats endpoint URL
     Value: !Sub "https://user-rewards-api-${Environment}.communityfridgefinder.com/v1/user-action-stats/{userId}"
+
+  GetUserPointsHistoryEndpoint:
+    Description: GET paginated user points history endpoint URL
+    Value: !Sub "https://user-rewards-api-${Environment}.communityfridgefinder.com/v1/user-points-history/{userId}"

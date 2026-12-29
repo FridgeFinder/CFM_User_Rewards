@@ -64,8 +64,87 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /v1/user-points-history/{userId}:
+    get:
+      summary: Get paginated points history for a user
+      description: Results are ordered newest first.
+      operationId: getUserPointsHistory
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique user identifier
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of records per page
+        - name: nextToken
+          in: query
+          required: false
+          schema:
+            type: string
+          description: The nextToken from the previous page
+      responses:
+        "200":
+          description: A page of history. A user with no history gets an empty list.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserPointsHistoryPage"
+              example:
+                items:
+                  - awardId: "AWARD#STATUS_UPDATE#FRIDGE#fridge1#TS#1728000000"
+                    points: 10
+                    actionTypes: [FRIDGE_REPORT]
+                    newReport:
+                      userId: user9
+                      fridgeId: fridge1
+                      epochTimestamp: 1728000000
+                      condition: good
+                      foodPercentage: 2
+                nextToken: null
+        "400":
+          description: Missing userId, or invalid limit or nextToken
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
 components:
   schemas:
+    UserPointsHistoryPage:
+      type: object
+      required:
+        - items
+        - nextToken
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              awardId:
+                type: string
+              points:
+                type: integer
+              actionTypes:
+                type: array
+                items:
+                  type: string
+              newReport:
+                type: object
+                description: The fridge status report that earned the points
+        nextToken:
+          type: [string, "null"]
+          description: Pass as nextToken to get the next page; null when there are no more records
+
     UserActionStats:
       type: object
       required:

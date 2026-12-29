@@ -64,11 +64,12 @@ install:
 
 ## Run full unit-test suite
 test:
-	PYTHONPATH=functions/fridge_report_consumer:functions/get_user_action_stats:functions/user_deletion_handler pytest tests/ -v
+	PYTHONPATH=functions/fridge_report_consumer:functions/get_user_action_stats:functions/user_deletion_handler:functions/user_points_history pytest tests/ -v
 
 ## Run tests with HTML coverage report
 test-cov:
-	PYTHONPATH=functions/fridge_report_consumer:functions/get_user_action_stats:functions/user_deletion_handler pytest tests/ -v \
+	PYTHONPATH=functions/fridge_report_consumer:functions/get_user_action_stats:functions/user_deletion_handler:functions/user_points_history pytest tests/ -v \
+		--cov=functions/user_points_history \
 		--cov=functions/fridge_report_consumer \
 		--cov=functions/get_user_action_stats \
 		--cov=functions/user_deletion_handler \

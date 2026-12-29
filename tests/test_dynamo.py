@@ -31,7 +31,7 @@ class TestGetFridgeReportAwards:
             "epochTimestamp": 1762032699, 
             "condition": "cleaned", 
             "foodPercentage": 2,
-            "note":"deep cleaned the fridge and aided stocking efforts"
+            "notes":"deep cleaned the fridge and aided stocking efforts"
 
         }
         result = write_user_points_history(client, "test_table", "user1", "award1", newReportMock, awardListMock)
